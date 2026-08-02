@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رستوران زرافشان | تجربه‌ای از طلا و طعم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0d0a07;
+    --bg-panel:#161109;
+    --bg-panel-2:#1d1610;
+    --gold:#cda039;
+    --gold-bright:#e8c874;
+    --gold-dim:#8a6d2c;
+    --cream:#efe6d3;
+    --cream-dim:#b8ac93;
+    --wine:#5c1a1a;
+    --line:rgba(205,160,57,0.25);
+    --font-display:'Amiri', serif;
+    --font-body:'Vazirmatn', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-deep);
+    color:var(--cream);
+    font-family:var(--font-body);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+
+  .container{max-width:1120px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; right:0; left:0; z-index:100;
+    padding:22px 0;
+    transition:all .4s ease;
+    background:linear-gradient(to bottom, rgba(13,10,7,0.9), transparent);
+  }
+  header.scrolled{
+    padding:12px 0;
+    background:rgba(13,10,7,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between;}
+  .brand-mark{
+    font-family:var(--font-display);
+    font-size:26px;
+    color:var(--gold-bright);
+    letter-spacing:1px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand-mark svg{width:26px; height:26px;}
+  .nav-links{display:flex; gap:34px; font-size:15px; color:var(--cream-dim);}
+  .nav-links a{position:relative; padding:4px 0; transition:color .3s;}
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--gold-bright);}
+  .nav-links a::after{
+    content:''; position:absolute; bottom:-2px; right:0; width:0; height:1px;
+    background:var(--gold); transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--gold-dim); color:var(--gold-bright);
+    padding:9px 22px; font-size:14px; border-radius:2px;
+    transition:all .3s;
+  }
+  .nav-cta:hover{background:var(--gold); color:var(--bg-deep); border-color:var(--gold);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:120px 24px 80px;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 20%, rgba(205,160,57,0.10), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(92,26,26,0.15), transparent 70%),
+      var(--bg-deep);
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(205,160,57,0.02) 0px, rgba(205,160,57,0.02) 1px, transparent 1px, transparent 40px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    color:var(--gold-dim); font-size:13px; letter-spacing:4px;
+    margin-bottom:22px; opacity:0; animation:fadeUp .9s ease forwards .1s;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(48px, 9vw, 96px);
+    color:var(--gold-bright);
+    font-weight:700;
+    line-height:1.15;
+    opacity:0; animation:fadeUp .9s ease forwards .3s;
+    text-shadow:0 0 40px rgba(232,200,116,0.15);
+  }
+  .hero .tagline{
+    font-size:clamp(16px,2vw,20px);
+    color:var(--cream-dim);
+    max-width:560px; margin:28px auto 0;
+    opacity:0; animation:fadeUp .9s ease forwards .5s;
+  }
+  .hero-actions{
+    display:flex; gap:18px; margin-top:44px; flex-wrap:wrap; justify-content:center;
+    opacity:0; animation:fadeUp .9s ease forwards .7s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color:var(--bg-deep); font-weight:600; font-size:15px;
+    padding:15px 34px; border-radius:2px; transition:transform .3s, box-shadow .3s;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(205,160,57,0.25);}
+  .btn-secondary{
+    border:1px solid var(--gold-dim); color:var(--cream);
+    padding:15px 34px; border-radius:2px; font-size:15px; transition:all .3s;
+  }
+  .btn-secondary:hover{border-color:var(--gold-bright); color:var(--gold-bright);}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- Ornament divider ---------- */
+  .divider{
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto; width:100%; max-width:340px;
+  }
+  .divider svg{width:100%; height:auto;}
+  .divider path{
+    stroke-dasharray:600; stroke-dashoffset:600;
+    transition:stroke-dashoffset 1.6s ease;
+  }
+  .divider.in-view path{stroke-dashoffset:0;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:120px 0; position:relative;}
+  .section-head{text-align:center; margin-bottom:64px;}
+  .section-eyebrow{color:var(--gold-dim); font-size:13px; letter-spacing:3px; margin-bottom:14px;}
+  .section-title{
+    font-family:var(--font-display); font-size:clamp(32px,4vw,46px);
+    color:var(--cream); font-weight:700;
+  }
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1.1fr; gap:64px; align-items:center;
+  }
+  .about-visual{
+    aspect-ratio:4/5; border-radius:2px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(205,160,57,0.25), transparent 55%),
+      linear-gradient(160deg, #221a10, #100c07 70%);
+    border:1px solid var(--line);
+  }
+  .about-visual::after{
+    content:'۱۹۹۸'; position:absolute; bottom:26px; left:26px;
+    font-family:var(--font-display); font-size:15px; color:var(--gold-dim); letter-spacing:2px;
+  }
+  .about-visual .motif{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:.5;}
+  .about-visual .motif svg{width:44%;}
+  .about-text .section-eyebrow{text-align:right; margin-bottom:16px;}
+  .about-text h3{font-family:var(--font-display); font-size:32px; color:var(--gold-bright); margin-bottom:22px; font-weight:700;}
+  .about-text p{color:var(--cream-dim); font-size:16px; margin-bottom:18px;}
+  .about-stats{display:flex; gap:40px; margin-top:36px;}
+  .stat b{display:block; font-family:var(--font-display); font-size:30px; color:var(--gold-bright);}
+  .stat span{font-size:13px; color:var(--cream-dim);}
+
+  /* ---------- Menu ---------- */
+  .menu-tabs{display:flex; justify-content:center; gap:12px; margin-bottom:56px; flex-wrap:wrap;}
+  .menu-tab{
+    background:transparent; border:1px solid var(--line); color:var(--cream-dim);
+    font-family:var(--font-body); font-size:14px; padding:11px 28px; border-radius:2px;
+    cursor:pointer; transition:all .3s;
+  }
+  .menu-tab:hover{border-color:var(--gold-dim); color:var(--gold-bright);}
+  .menu-tab.active{border-color:var(--gold); color:var(--gold-bright); background:rgba(205,160,57,0.08);}
+
+  .menu-grid{display:none; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line);}
+  .menu-grid.active{display:grid;}
+  .menu-card{background:var(--bg-panel); transition:background .4s;}
+  .menu-card:hover{background:var(--bg-panel-2);}
+  .menu-image{
+    aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+  }
+  .menu-image svg{width:34px; height:34px; color:var(--gold-bright); opacity:.9; position:relative; z-index:1;}
+  .img-appetizer{background:radial-gradient(circle at 35% 30%, rgba(139,173,101,0.18), #120d08 65%);}
+  .img-main{background:radial-gradient(circle at 40% 30%, rgba(92,26,26,0.35), #120d08 65%);}
+  .img-drink{background:radial-gradient(circle at 60% 30%, rgba(205,160,57,0.3), #120d08 65%);}
+  .menu-body{padding:32px 26px; text-align:center;}
+  .menu-body h4{font-family:var(--font-display); font-size:21px; color:var(--gold-bright); margin-bottom:10px; font-weight:700;}
+  .menu-body p{color:var(--cream-dim); font-size:13.5px; margin-bottom:16px; min-height:40px;}
+  .menu-price{color:var(--gold); font-family:var(--font-display); font-size:18px;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .gallery-item{
+    aspect-ratio:1; border-radius:2px; border:1px solid var(--line); position:relative; overflow:hidden;
+    transition:transform .5s ease;
+  }
+  .gallery-item:hover{transform:scale(1.03);}
+  .gallery-item:nth-child(1){background:radial-gradient(circle at 60% 30%, rgba(205,160,57,.3), #120d08 60%);}
+  .gallery-item:nth-child(2){background:radial-gradient(circle at 30% 70%, rgba(92,26,26,.35), #120d08 60%);}
+  .gallery-item:nth-child(3){background:radial-gradient(circle at 70% 70%, rgba(205,160,57,.2), #120d08 60%);}
+  .gallery-item:nth-child(4){background:radial-gradient(circle at 40% 30%, rgba(92,26,26,.25), #120d08 60%);}
+  .gallery-item span{
+    position:absolute; bottom:14px; right:14px; font-size:12px; color:var(--cream-dim);
+    opacity:0; transition:opacity .3s;
+  }
+  .gallery-item:hover span{opacity:1;}
+
+  /* ---------- Quote ---------- */
+  .quote-section{text-align:center;}
+  .quote-mark{font-family:var(--font-display); font-size:60px; color:var(--gold-dim); line-height:1;}
+  blockquote{
+    font-family:var(--font-display); font-style:italic; font-size:clamp(22px,3vw,30px);
+    color:var(--cream); max-width:720px; margin:10px auto 24px; line-height:1.6;
+  }
+  cite{color:var(--gold-dim); font-size:14px; font-style:normal;}
+
+  /* ---------- Reservation ---------- */
+  .reserve-wrap{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:2px;
+    padding:56px; display:grid; grid-template-columns:1fr 1fr; gap:56px;
+  }
+  .reserve-info h3{font-family:var(--font-display); font-size:28px; color:var(--gold-bright); margin-bottom:18px; font-weight:700;}
+  .reserve-info p{color:var(--cream-dim); font-size:15px; margin-bottom:26px;}
+  .info-row{display:flex; gap:14px; margin-bottom:16px; font-size:14px; color:var(--cream-dim); align-items:flex-start;}
+  .info-row svg{width:18px; height:18px; color:var(--gold); flex-shrink:0; margin-top:2px;}
+
+  form{display:flex; flex-direction:column; gap:16px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  label{font-size:13px; color:var(--cream-dim); margin-bottom:6px; display:block;}
+  input, select{
+    width:100%; background:var(--bg-deep); border:1px solid var(--line); color:var(--cream);
+    padding:12px 14px; border-radius:2px; font-family:var(--font-body); font-size:14px;
+    transition:border-color .3s;
+  }
+  input:focus, select:focus{outline:none; border-color:var(--gold);}
+  .submit-btn{
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color:var(--bg-deep); font-weight:600; padding:14px; border-radius:2px; border:none;
+    cursor:pointer; font-family:var(--font-body); font-size:15px; margin-top:6px; transition:opacity .3s;
+  }
+  .submit-btn:hover{opacity:.9;}
+  .form-note{font-size:12px; color:var(--gold-dim); text-align:center; margin-top:4px; min-height:16px;}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line); padding:56px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:40px;}
+  .footer-brand{font-family:var(--font-display); font-size:24px; color:var(--gold-bright); margin-bottom:14px;}
+  footer p{color:var(--cream-dim); font-size:14px;}
+  .footer-col h5{color:var(--cream); font-size:14px; margin-bottom:16px; letter-spacing:1px;}
+  .footer-col a{display:block; color:var(--cream-dim); font-size:14px; margin-bottom:10px; transition:color .3s;}
+  .footer-col a:hover{color:var(--gold-bright);}
+  .footer-bottom{
+    border-top:1px solid var(--line); padding-top:24px; display:flex; justify-content:space-between;
+    color:var(--cream-dim); font-size:13px; flex-wrap:wrap; gap:12px;
+  }
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .about-grid, .reserve-wrap{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr; gap:28px;}
+    .form-row{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+  }
+
+  @media (max-width:520px){
+    .menu-grid{grid-template-columns:1fr;}
+    .menu-tabs{gap:8px;}
+    .menu-tab{padding:9px 18px; font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#top" class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2v20M6 7c0 3 2.5 5 6 5s6-2 6-5M6 7c0-2.5 2.5-4 6-4s6 1.5 6 4"/></svg>
+        زرافشان
+      </a>
+      <div class="nav-links">
+        <a href="#about">درباره ما</a>
+        <a href="#menu">منو</a>
+        <a href="#gallery">گالری</a>
+        <a href="#reserve">رزرو</a>
+        <a href="#contact">تماس</a>
+      </div>
+      <a href="#reserve" class="nav-cta">رزرو میز</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="eyebrow">رستوران و کافه سنتی · تأسیس ۱۳۷۷</div>
+  <h1>زرافشان</h1>
+  <p class="tagline">جایی که طعم‌های اصیل ایرانی، در نور شمع و طلا، به یاد ماندنی می‌شوند.</p>
+  <div class="hero-actions">
+    <a href="#reserve" class="btn-primary">رزرو میز</a>
+    <a href="#menu" class="btn-secondary">مشاهده منو</a>
+  </div>
+</section>
+
+<div class="divider reveal">
+  <svg viewBox="0 0 340 40" fill="none">
+    <path d="M0 20 H120 M220 20 H340" stroke="#cda039" stroke-width="1"/>
+    <path d="M150 20 L170 6 L190 20 L170 34 Z" stroke="#e8c874" stroke-width="1.2"/>
+    <circle cx="170" cy="20" r="3" fill="#cda039"/>
+  </svg>
+</div>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="motif">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#cda039" stroke-width="0.6">
+          <circle cx="50" cy="50" r="34"/>
+          <circle cx="50" cy="50" r="24"/>
+          <path d="M50 16 L58 42 L84 50 L58 58 L50 84 L42 58 L16 50 L42 42 Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-eyebrow">داستان ما</div>
+      <h3>میراثی که با هر وعده روایت می‌شود</h3>
+      <p>زرافشان از دل یک خانه‌ی قدیمی در قلب شهر متولد شد؛ جایی که آشپزهای خانوادگی، دستور غذاهای مادربزرگ‌ها را با ظرافت امروزی ترکیب کردند.</p>
+      <p>هر طبق، ترکیبی است از زعفران اصیل، ادویه‌های دست‌ساز و صبری که فقط در آشپزخانه‌های سنتی معنا پیدا می‌کند.</p>
+      <div class="about-stats">
+        <div class="stat"><b>۲۷</b><span>سال تجربه</span></div>
+        <div class="stat"><b>۴۸</b><span>غذای اصیل</span></div>
+        <div class="stat"><b>۴.۹</b><span>امتیاز مشتریان</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider reveal">
+  <svg viewBox="0 0 340 40" fill="none">
+    <path d="M0 20 H120 M220 20 H340" stroke="#cda039" stroke-width="1"/>
+    <path d="M150 20 L170 6 L190 20 L170 34 Z" stroke="#e8c874" stroke-width="1.2"/>
+    <circle cx="170" cy="20" r="3" fill="#cda039"/>
+  </svg>
+</div>
+
+<section id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">منتخب سرآشپز</div>
+      <h2 class="section-title">طعم‌های ماندگار</h2>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-cat="appetizer">پیش‌غذا</button>
+      <button class="menu-tab" data-cat="main">غذای اصلی</button>
+      <button class="menu-tab" data-cat="drink">نوشیدنی</button>
+    </div>
+  </div>
+
+  <div class="menu-grid menu-category active" data-cat="appetizer">
+    <div class="menu-card reveal">
+      <div class="menu-image img-appetizer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 10c0-4 3-7 8-7s8 3 8 7-3 4-8 4-8 0-8-4z"/><path d="M6 14c0 4 2.5 7 6 7s6-3 6-7"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>کشک بادمجان</h4>
+        <p>بادمجان کبابی، کشک محلی و پیازداغ سرخ‌شده</p>
+        <div class="menu-price">۱۸۵,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image img-appetizer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><path d="M9 12h6M12 9v6"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>میرزا قاسمی</h4>
+        <p>بادمجان دودی، گوجه تازه و تخم‌مرغ روی حرارت ملایم</p>
+        <div class="menu-price">۱۷۵,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image img-appetizer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>ماست و موسیر</h4>
+        <p>ماست چکیده خانگی با موسیر تازه و نعنای کوهی</p>
+        <div class="menu-price">۱۱۰,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image img-appetizer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L4 10l6-1z"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>سالاد شیرازی</h4>
+        <p>خیار، گوجه و پیاز تازه با آبلیمو و نعنای خشک</p>
+        <div class="menu-price">۱۳۰,۰۰۰ تومان</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-grid menu-category" data-cat="main">
+    <div class="menu-card reveal">
+      <div class="menu-image img-main">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3v8a4 4 0 004 4h0a4 4 0 004-4V3M8 15v6M4 3h8M16 3v18M16 8h4"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>زرشک‌پلو با مرغ</h4>
+        <p>برنج زعفرانی، زرشک تازه و مرغ آب‌پز شده در ادویه‌های خانگی</p>
+        <div class="menu-price">۳۸۵,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image img-main">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>فسنجان با گردوی تازه</h4>
+        <p>خورش سنتی گردو و انار، پخته‌شده به‌صورت آرام روی حرارت ملایم</p>
+        <div class="menu-price">۴۲۰,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image img-main">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 21V9a7 7 0 0114 0v12M5 15h14"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>چلوکباب کوبیده</h4>
+        <p>گوشت گوسفندی چرخ‌شده تازه، کبابی روی زغال با برنج ایرانی</p>
+        <div class="menu-price">۴۹۰,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image img-main">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3c-3 3-5 6-5 9a5 5 0 0010 0c0-3-2-6-5-9z"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>باقالی‌پلو با ماهیچه</h4>
+        <p>ماهیچه گوسفندی له‌شده روی برنج باقالی و شوید تازه</p>
+        <div class="menu-price">۵۶۰,۰۰۰ تومان</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-grid menu-category" data-cat="drink">
+    <div class="menu-card reveal">
+      <div class="menu-image img-drink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 3h12l-1 14H7L6 3zM4 21h16"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>چای زعفرانی و باقلوا</h4>
+        <p>دمنوش سنتی زعفران با باقلوای دست‌ساز و مغز پسته</p>
+        <div class="menu-price">۹۵,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image img-drink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 4h10l-1 6a4 4 0 01-8 0L7 4zM12 14v6M9 20h6"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>دوغ سنتی</h4>
+        <p>ماست، آب و نعنای کوهی، خنک و گازدار</p>
+        <div class="menu-price">۶۵,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image img-drink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2v6M8 8h8l2 12H6L8 8z"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>شربت زعفران و گلاب</h4>
+        <p>شربت خنک سنتی با عطر گلاب و زعفران اصیل قاینات</p>
+        <div class="menu-price">۸۵,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image img-drink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <div class="menu-body">
+        <h4>آب‌میوه طبیعی روز</h4>
+        <p>ترکیب میوه‌های تازه فصل، بدون شکر افزوده</p>
+        <div class="menu-price">۷۵,۰۰۰ تومان</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">اتمسفر</div>
+      <h2 class="section-title">لحظه‌هایی از زرافشان</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><span>سالن اصلی</span></div>
+      <div class="gallery-item reveal"><span>حیاط سنتی</span></div>
+      <div class="gallery-item reveal"><span>آشپزخانه باز</span></div>
+      <div class="gallery-item reveal"><span>عصرانه‌ی زعفرانی</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="container reveal">
+    <div class="quote-mark">”</div>
+    <blockquote>هر بار که وارد زرافشان می‌شوم، حس می‌کنم به یک قصه‌ی قدیمی ایرانی برگشته‌ام؛ گرم، اصیل و فراموش‌نشدنی.</blockquote>
+    <cite>— نگار احمدی، منتقد غذا</cite>
+  </div>
+</section>
+
+<div class="divider reveal">
+  <svg viewBox="0 0 340 40" fill="none">
+    <path d="M0 20 H120 M220 20 H340" stroke="#cda039" stroke-width="1"/>
+    <path d="M150 20 L170 6 L190 20 L170 34 Z" stroke="#e8c874" stroke-width="1.2"/>
+    <circle cx="170" cy="20" r="3" fill="#cda039"/>
+  </svg>
+</div>
+
+<section id="reserve">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">میز خود را رزرو کنید</div>
+      <h2 class="section-title">یک شب به‌یادماندنی</h2>
+    </div>
+    <div class="reserve-wrap reveal">
+      <div class="reserve-info">
+        <h3>رزرو آسان و سریع</h3>
+        <p>فرم را پر کنید، تیم ما تا ۳۰ دقیقه رزرو شما را از طریق تماس یا پیامک تأیید می‌کند.</p>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a12 12 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
+          <span>۰۲۱-۸۸۷۷۶۶۵۵</span>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>تهران، خیابان ولیعصر، کوچه یاس، پلاک ۱۲</span>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>هر روز، ساعت ۱۲ تا ۲۳:۳۰</span>
+        </div>
+      </div>
+      <form id="reserveForm" action="https://formspree.io/f/mbdnvwnw" method="POST">
+        <div class="form-row">
+          <div>
+            <label for="name">نام و نام‌خانوادگی</label>
+            <input id="name" name="نام" type="text" placeholder="مثلاً علی رضایی" required>
+          </div>
+          <div>
+            <label for="phone">شماره تماس</label>
+            <input id="phone" name="شماره تماس" type="tel" placeholder="۰۹۱۲۱۲۳۴۵۶۷" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="date">تاریخ</label>
+            <input id="date" name="تاریخ" type="date" required>
+          </div>
+          <div>
+            <label for="time">ساعت</label>
+            <input id="time" name="ساعت" type="time" required>
+          </div>
+        </div>
+        <div>
+          <label for="guests">تعداد نفرات</label>
+          <select id="guests" name="تعداد نفرات">
+            <option>۱ نفر</option>
+            <option selected>۲ نفر</option>
+            <option>۳ نفر</option>
+            <option>۴ نفر</option>
+            <option>۵+ نفر</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">ثبت رزرو</button>
+        <div class="form-note" id="formNote"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">زرافشان</div>
+        <p>رستوران سنتی ایرانی با روحی امروزی؛ برای شب‌هایی که سزاوار طلا هستند.</p>
+      </div>
+      <div class="footer-col">
+        <h5>دسترسی سریع</h5>
+        <a href="#about">درباره ما</a>
+        <a href="#menu">منو</a>
+        <a href="#gallery">گالری</a>
+        <a href="#reserve">رزرو</a>
+      </div>
+      <div class="footer-col">
+        <h5>تماس با ما</h5>
+        <a href="tel:02188776655">۰۲۱-۸۸۷۷۶۶۵۵</a>
+        <a href="mailto:info@zarafshan.example">info@zarafshan.example</a>
+        <a href="#">اینستاگرام</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ۱۴۰۴ رستوران زرافشان. تمامی حقوق محفوظ است.</span>
+      <span>طراحی و توسعه · نمونه‌کار پورتفولیو</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menu category tabs
+  const tabs = document.querySelectorAll('.menu-tab');
+  const categories = document.querySelectorAll('.menu-grid[data-cat]');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      categories.forEach(grid => {
+        grid.classList.toggle('active', grid.dataset.cat === cat);
+      });
+    });
+  });
+
+  // Sticky header state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Reservation form — submits to Formspree so entries are actually captured
+  const form = document.getElementById('reserveForm');
+  const note = document.getElementById('formNote');
+  const submitBtn = form.querySelector('.submit-btn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (form.action.includes('YOUR_FORM_ID')) {
+      note.textContent = 'آدرس Formspree هنوز تنظیم نشده — راهنمای بالا رو دنبال کنید.';
+      note.style.color = '#e8c874';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'در حال ارسال...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        note.textContent = 'رزرو شما ثبت شد؛ به‌زودی با شما تماس می‌گیریم.';
+        note.style.color = '#e8c874';
+        form.reset();
+      } else {
+        note.textContent = 'مشکلی پیش اومد، لطفاً دوباره تلاش کنید یا با ما تماس بگیرید.';
+        note.style.color = '#c97070';
+      }
+    } catch (err) {
+      note.textContent = 'خطا در اتصال؛ لطفاً اینترنت خود را بررسی کنید.';
+      note.style.color = '#c97070';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'ثبت رزرو';
+    }
+  });
+</script>
+
+</body>
+</html>
